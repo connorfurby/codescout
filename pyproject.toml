@@ -1,0 +1,35 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "codescout"
+version = "1.0.0"
+description = "Search Python code by describing what it does"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.11"
+dependencies = ["psycopg[binary]>=3.2", "numpy>=1.26", "scikit-learn>=1.4"]
+
+[project.optional-dependencies]
+neural = ["sentence-transformers>=3"]
+dev = ["pytest>=8", "ruff", "mypy"]
+
+[project.scripts]
+codescout = "codescout.cli:main"
+
+[tool.ruff]
+line-length = 110
+lint.select = ["E", "F", "I", "B", "UP", "SIM"]
+
+[tool.mypy]
+strict = true
+packages = ["codescout"]
+mypy_path = "src"
+
+[[tool.mypy.overrides]]
+module = ["sklearn.*", "scipy.*", "sentence_transformers.*"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
